@@ -1,46 +1,135 @@
 # RupeeRisk Ops: Context-Aware Distributor Triage & Revenue-at-Risk Engine
 
+> **Disclosure:** Built on **Helio Retail Systems** (100% synthetic data, zero proprietary employer or customer data). Problem framing, SQL validation, and operational recommendations are owned and reviewed by **Sumanta Pani**, with AI-assisted coding used during build.
 
-An end-to-end retail and distributor operations analytics project built with Python, SQLite (MySQL-compatible SQL), Matplotlib, and automated weekly risk memo generation. Built entirely on **100% synthetic data** (zero proprietary company data) to model multi-distributor inventory shortages, fill rates, promoter conversion, and revenue at risk.
+- **Live WBR Dashboard (GitHub Pages):** [https://sumantapani-pm.github.io/distributor-ops-command-center/](https://sumantapani-pm.github.io/distributor-ops-command-center/)
+- **Source Repository:** [https://github.com/sumantapani-pm/distributor-ops-command-center](https://github.com/sumantapani-pm/distributor-ops-command-center)
+- **Case Study & PRD:** [docs/PRD_CASE_STUDY.md](docs/PRD_CASE_STUDY.md)
+- **Weekly Review Memo:** [genai/output/weekly_ops_memo_W52.md](genai/output/weekly_ops_memo_W52.md)
+
+---
 
 ## Why I Built This
-Across 11+ years in commercial and retail operations (scaling multi-unit teams and distributor networks across consumer electronics and retail), stockouts rarely hurt equally across SKUs. Tracking only stockout count hides where money is actually lost. This project translates daily operations logs into decision-ready KPIs and a human-in-the-loop weekly risk memo.
 
-## Key Business Insight (180-Day Synthetic Run)
-Total estimated revenue at risk across all 6 SKUs: **INR 876.06 Lakhs (INR 8.76 Crore)**.
+Across multi-tier retail and consumer electronics distribution, counting raw stockout events hides where revenue and promoter ROI are lost. RupeeRisk Ops translates weekly distributor, store sell-through, purchase order, promoter funnel, and return logs into a single SQL-backed Weekly Business Review (WBR) scorecard and a human-reviewed triage queue.
 
-| SKU ID | Product | Category | Lost Units | Est. Lost Revenue (INR) | Stockout Rate (%) |
-| :--- | :--- | :--- | :---: | :---: | :---: |
-| SKU102 | Phone Pro 256GB | Smartphone | 1,172 | 2,81,28,000 | 33.8% |
-| SKU101 | Phone A1 128GB | Smartphone | 1,889 | 2,73,90,500 | 34.4% |
-| SKU105 | Tablet Core | Tablet | 999 | 1,64,83,500 | 36.1% |
-| SKU103 | Smart Band X | Wearable | 2,044 | 61,29,956 | 32.8% |
-| SKU104 | Earbuds Lite | Audio | 2,978 | 59,53,022 | 35.2% |
-| SKU106 | Power Bank 20K | Accessory | 2,349 | 35,21,151 | 32.7% |
+---
 
-**Decision takeaway:** **Earbuds Lite** recorded the highest missed unit count (2,978 units), yet **Phone Pro 256GB** drove nearly 4.7x more estimated lost revenue (INR 281.28 Lakhs) on only 1,172 missed units. Prioritizing replenishment by **lost revenue impact** rather than raw stockout frequency protects far more top-line value.
+## FY26 Verified Headline Metrics (171,026-Row Synthetic Warehouse)
 
-## Charts
+All figures below are computed directly from the 52-week SQLite star schema (`data/ops_command_center.db`, rebuilt deterministically via `python3 data/generate_dataset.py` with seed `20261229`).
 
-<img src="https://raw.githubusercontent.com/sumantapani-pm/distributor-ops-command-center/main/chart_stockout_by_distributor.png" alt="Distributor Stockout Rate" width="100%">
+| Metric | FY26 Value | Context / Breakdown |
+| :--- | ---: | :--- |
+| **Net Sell-Through Revenue** | **INR 223.85 Cr** | 381,118 units sold across 120 stores (`INR 92.17 Cr` gross margin) |
+| **Overall Stockout Rate** | **9.20%** | **29.04%** Festive Peak (W42–W46) vs. **7.08%** non-festive |
+| **PO Fill Rate** | **94.86%** | 13,772 distributor purchase orders (`92.00%` Festive W42–W46) |
+| **OTIF Rate** | **75.56%** | `70.41%` Festive W42–W46; avg PO delay `1.06` days |
+| **Demo-to-Sale Conversion** | **40.89%** | **14.02 pp drop at 3+ OOS SKUs** (`43.97%` -> `39.85%` -> `29.95%`) |
+| **Store Return Rate** | **2.85%** | 9,247 RMA events (`10,878` units, `INR 6.30 Cr` value) |
+| **90+d Aging Inventory (W52)** | **INR 12.12 L** | 450 units across 24 SKU-distributor pairs (`D02` and `D13`) |
+| **Transit Damage Cluster** | **140 units** | `SH-104 GlideBot Vac S3` network-wide transit damage, led by `D05 Kaveri Trade Hub` (`72` units damaged + `44` packaging issues) |
 
-<img src="https://raw.githubusercontent.com/sumantapani-pm/distributor-ops-command-center/main/chart_lost_revenue_by_sku.png" alt="Estimated Lost Revenue by SKU" width="100%">
+### Key Weekly Business Review Takeaways
 
+1. **Availability drives promoter conversion:** Across 19,552 store-category weeks, demo-to-sale conversion drops from **43.97%** (`0 OOS`) to **39.85%** (`1-2 OOS`) and **29.95%** (`3+ OOS`) — a **14.02 pp** decline.
+2. **Festive peaks amplify supply bottlenecks:** During W42–W46, stockout rate quadruples compared to non-festive weeks (`29.04%` vs. `7.08%`) while OTIF slips to `70.41%`.
+3. **Blanket aging holds need human review:** `PC-108 ScaleIQ Body Analyzer` at `D13 Vindhya Wholesale Grid` recorded 24 stockout days over 4 weeks despite a `100.0%` PO fill rate because an automated aging freeze paused replenishment too early.
+4. **Return diagnostics pinpoint lane issues:** `SH-104 GlideBot Vac S3` accounts for **140 transit-damaged units** across the network, led by `D05 Kaveri Trade Hub`, calling for a carton and carrier audit rather than a blanket SKU markdown.
 
+---
 
-## Repository Contents
-- `01_distributor_ops_command_center.ipynb` : Google Colab notebook generating synthetic data (8 distributors, 6 SKUs, 180 days = 8,640 rows), SQLite KPI queries, charts, and automated weekly ops memo.
-- `chart_stockout_by_distributor.png` : High-risk distributor view by stockout rate.
-- `chart_lost_revenue_by_sku.png` : Revenue at risk by SKU (INR Lakhs).
-- `weekly_ops_memo_sample.txt` : Draft weekly leadership risk memo requiring human review before action.
+## Architecture
 
-## Methodology & Transparency
-- **Data:** 100% synthetic (generated with fixed seed `42` in Python for reproducibility). No real employer or distributor data was used.
-- **SQL layer:** Uses Python's built-in `sqlite3` for zero-setup portability in Colab; query syntax (`SELECT`, `JOIN`, `GROUP BY`, `ORDER BY`) transfers directly to MySQL.
-- **AI-assisted workflow:** Developed using AI-assisted coding (Gemini / Google Colab). Problem framing, KPI definitions, SQL logic validation, and operational recommendations are owned and reviewed by me.
+```text
+data/generate_dataset.py (Python stdlib, seed 20261229, 171,026 rows, 52 ISO weeks)
+        |
+        v
+Star-Schema Warehouse (PostgreSQL 15+ / BigQuery DDL + local SQLite mirror)
+  4 Dimensions: dim_date (364), dim_sku (36), dim_distributor (15), dim_store (120)
+  5 Facts:      fact_weekly_inventory (28,080), fact_distributor_orders (13,772),
+                fact_sales_sellthrough (99,840), fact_promoter_funnel (19,552),
+                fact_store_returns (9,247)
+        |
+        v
+6 Analytical SQL KPI Views (sql/02_kpi_views.sql)
+  vw_weekly_exec_kpis, vw_distributor_scorecard, vw_aging_inventory_alerts,
+  vw_promoter_funnel_summary, vw_return_diagnostics, vw_stockout_risk_ranked
+        |
+   +----+------------------------------------+
+   v                                         v
+Enterprise WBR Dashboard                  Weekly Ops Memo & HITL Queue
+(index.html / bi/command_center_          (genai/weekly_ops_memo.py ->
+ dashboard.html + Power BI / Looker        optional Gemini/OpenAI API or
+ Studio DAX & calculated fields guide)     deterministic SQL-grounded engine)
+```
 
-## Planned Next Steps
-1. Add distributor-level lead-time and safety-stock simulation to test reorder thresholds.
-2. Add an interactive dashboard layer (Google Looker Studio / Power BI Desktop).
-3. Integrate human-verified replenishment tracking before closing stockout alerts.
+---
 
+## Repository Structure
+
+```text
+distributor-ops-command-center/
+├── index.html                        # Standalone light enterprise WBR dashboard (GitHub Pages root)
+├── README.md                         # Project overview & verified FY26 KPI summary
+├── .gitignore                        # Excludes generated SQLite binary & raw CSVs
+├── data/
+│   ├── generate_dataset.py           # Deterministic 171,026-row star-schema generator
+│   └── dataset_manifest.json         # Seed, table counts & modeled operational scenarios
+├── sql/
+│   ├── 01_schema_postgres.sql        # PostgreSQL 15+ DDL & indexes
+│   ├── 01_schema_bigquery.sql        # Partitioned & clustered BigQuery DDL
+│   └── 02_kpi_views.sql              # 6 analytical KPI & risk-ranking SQL views
+├── bi/
+│   ├── command_center_dashboard.html # Identical copy of root index.html
+│   ├── export_dashboard_data.py      # SQLite -> JSON aggregate exporter
+│   ├── dashboard_compact.json        # Real SQL-aggregated payload embedded in dashboard
+│   └── powerbi_looker_guide.md       # Power BI DAX & Looker Studio field definitions
+├── genai/
+│   ├── weekly_ops_memo.py            # Weekly ops memo & HITL action queue generator
+│   ├── sop_playbook.md               # Escalation SLA matrix & review controls
+│   └── output/
+│       ├── weekly_ops_memo_W52.md    # Generated Week 52 WBR memo
+│       └── hitl_action_queue.json    # Structured 5-item HITL review queue
+├── docs/
+│   └── PRD_CASE_STUDY.md             # 1-page PRD / Case Study (GitHub & Notion ready)
+├── tests/
+│   └── verify_pipeline.py            # Automated data, SQL, anomaly & HITL verification
+└── archive/
+    └── colab_starter/                # Retired 8,640-row starter notebook, charts & sample memo
+```
+
+---
+
+## Reproduce Locally (Zero External Python Dependencies)
+
+Heavy generated binaries (`data/ops_command_center.db`, `data/raw/*.csv`, and `bi/dashboard_data.json`) are excluded via `.gitignore` and rebuild deterministically from code:
+
+```bash
+# 1. Rebuild the 171,026-row synthetic CSVs and SQLite warehouse
+python3 data/generate_dataset.py
+
+# 2. Regenerate the Week 52 WBR memo and HITL review queue
+python3 genai/weekly_ops_memo.py
+
+# Optional live LLM mode (uses stdlib urllib, falls back to SQL-grounded engine if unset)
+# export GEMINI_API_KEY="your-key"   # or OPENAI_API_KEY
+# python3 genai/weekly_ops_memo.py
+
+# 3. Demo human-in-the-loop CLI sign-off
+python3 genai/weekly_ops_memo.py --approve ACT-01 --reviewer "Sumanta Pani"
+
+# 4. Re-export SQL aggregates for the dashboard
+python3 bi/export_dashboard_data.py
+
+# 5. Run end-to-end verification tests
+python3 tests/verify_pipeline.py
+```
+
+---
+
+## Methodology, Ownership & Archive Note
+
+- **Synthetic Data Disclosure:** All distributor names, store records, SKUs, POs, promoter logs, and INR figures represent **Helio Retail Systems (100% synthetic data, zero proprietary employer or customer data)**.
+- **Ownership & AI Disclosure:** Problem framing, KPI definitions, SQL validation, and operational recommendations are owned and reviewed by **Sumanta Pani**, with AI-assisted coding used during build.
+- **Retired Starter Version:** The initial 8,640-row Google Colab prototype (`INR 8.76 Cr` illustrative run) is preserved under [`archive/colab_starter/`](archive/colab_starter/) for version history only. Do not compare archive figures against the active 171,026-row FY26 warehouse (`INR 223.85 Cr`).

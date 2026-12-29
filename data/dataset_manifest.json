@@ -1,0 +1,27 @@
+{
+  "project": "AI-Assisted Distributor & Inventory Operations Command Center",
+  "brand_alias": "Helio Retail Systems (100% synthetic/anonymized)",
+  "seed": 20261229,
+  "date_range": "2025-12-29 to 2026-12-27",
+  "weeks": 52,
+  "total_rows": 171026,
+  "sqlite_size_mb": 16.22,
+  "table_counts": {
+    "dim_date": 364,
+    "dim_sku": 36,
+    "dim_distributor": 15,
+    "dim_store": 120,
+    "fact_weekly_inventory": 28080,
+    "fact_distributor_orders": 13772,
+    "fact_sales_sellthrough": 99840,
+    "fact_promoter_funnel": 19552,
+    "fact_store_returns": 9247
+  },
+  "planted_scenarios": [
+    "Festive peak stockout cascade (W40-W52) impacting D07 Apex Metro Logistics & D10 Shakti Retail Dist on Hero SKUs AW-101, SH-102, PA-101.",
+    "Unannounced local promo demand spike at D07 draining safety stock on AW-101 AeroBuds Pro ANC.",
+    "Aging inventory overhang (90+ days) on C-LongTail Personal Care & Power SKUs at D13 Vindhya Wholesale & D02 Aravalli Trade.",
+    "Transit damage & packaging return cluster on SH-104 GlideBot Vac S3 at D05 Kaveri Trade Hub & D14 Deccan Freight (W30-W52).",
+    "Promoter demo-to-sale conversion erosion correlated directly with category stockout counts."
+  ]
+}

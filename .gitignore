@@ -1,0 +1,18 @@
+# Heavy generated binaries & raw CSV exports (rebuild deterministically with `python3 data/generate_dataset.py`)
+data/ops_command_center.db
+data/raw/*.csv
+bi/dashboard_data.json
+
+# Python & environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
