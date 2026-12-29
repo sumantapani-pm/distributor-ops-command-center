@@ -5,280 +5,273 @@
   <!-- ==================== HEADER (ENGINEERING SPEC SHEET) ==================== -->
   <g id="header">
     <text x="32" y="50" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#0f3d5e">RupeeRisk Ops: System Architecture &amp; Data Flow</text>
-    <text x="32" y="75" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#475569">Helio Retail Systems (100% synthetic dataset · Seed 20261229 · 52 ISO Weeks)</text>
+    <text x="32" y="75" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="400" fill="#0f172a">Helio Retail Systems (100% synthetic dataset · Seed 20261229 · 52 ISO Weeks)</text>
 
     <!-- Bordered Metadata Table -->
-    <rect x="976" y="28" width="592" height="44" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-    <line x1="1166" y1="28" x2="1166" y2="72" stroke="#cbd5e1" stroke-width="1.2"/>
-    <line x1="1434" y1="28" x2="1434" y2="72" stroke="#cbd5e1" stroke-width="1.2"/>
-    <text x="992" y="55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Owner: Sumanta Pani</text>
-    <text x="1182" y="55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#334155">Build: AI-assisted, human-reviewed</text>
-    <text x="1450" y="55" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f3d5e">Rows: 171,026</text>
+    <rect x="976" y="28" width="592" height="44" rx="2" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="1166" y1="28" x2="1166" y2="72" stroke="#0f172a" stroke-width="1.2"/>
+    <line x1="1434" y1="28" x2="1434" y2="72" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="990" y="55" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Owner: Sumanta Pani</text>
+    <text x="1180" y="55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#0f172a">Build: AI-assisted, human-reviewed</text>
+    <text x="1448" y="55" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f3d5e">Rows: 171,026</text>
 
-    <line x1="32" y1="92" x2="1568" y2="92" stroke="#0f3d5e" stroke-width="2"/>
+    <line x1="32" y1="92" x2="1568" y2="92" stroke="#0f3d5e" stroke-width="2.5"/>
   </g>
 
   <!-- ==================== DASHED STAGE SWIMLANES ==================== -->
   <g id="swimlanes">
     <!-- Stage 1 -->
-    <rect x="32" y="110" width="333" height="670" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
-    <rect x="32" y="110" width="333" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="46" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#475569">STAGE 1  —  INGESTION &amp; STORAGE</text>
+    <rect x="32" y="110" width="333" height="670" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <rect x="32" y="110" width="333" height="30" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="46" y="130" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f3d5e">STAGE 1  —  INGESTION &amp; STORAGE</text>
 
     <!-- Stage 2 -->
-    <rect x="410" y="110" width="365" height="670" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
-    <rect x="410" y="110" width="365" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="424" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#475569">STAGE 2  —  SQL KPI LAYER</text>
+    <rect x="410" y="110" width="365" height="670" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <rect x="410" y="110" width="365" height="30" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="424" y="130" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f3d5e">STAGE 2  —  SQL KPI LAYER</text>
 
     <!-- Stage 3 -->
-    <rect x="820" y="110" width="365" height="670" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
-    <rect x="820" y="110" width="365" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="834" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#475569">STAGE 3  —  BRIEF &amp; HUMAN GATE</text>
+    <rect x="820" y="110" width="365" height="670" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <rect x="820" y="110" width="365" height="30" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="834" y="130" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f3d5e">STAGE 3  —  BRIEF &amp; HUMAN GATE</text>
 
     <!-- Stage 4 -->
-    <rect x="1230" y="110" width="338" height="670" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
-    <rect x="1230" y="110" width="338" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="1244" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#475569">STAGE 4  —  DELIVERY &amp; QA</text>
+    <rect x="1230" y="110" width="338" height="670" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <rect x="1230" y="110" width="338" height="30" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="1244" y="130" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f3d5e">STAGE 4  —  DELIVERY &amp; QA</text>
   </g>
 
   <!-- ==================== STAGE 1 NODES ==================== -->
   <g id="node-gen">
-    <rect x="50" y="170" width="297" height="96" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-    <text x="66" y="197" font-family="Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f3d5e">data/generate_dataset.py</text>
-    <line x1="50" y1="208" x2="347" y2="208" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="66" y="230" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">Deterministic Python stdlib script</text>
-    <text x="66" y="252" font-family="Consolas, monospace" font-size="12.5" fill="#475569">Seed 20261229 · 52 ISO weeks</text>
+    <rect x="50" y="170" width="297" height="96" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <text x="64" y="197" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#0f3d5e">data/generate_dataset.py</text>
+    <line x1="50" y1="208" x2="347" y2="208" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="64" y="230" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#0f172a">Deterministic Python stdlib script</text>
+    <text x="64" y="252" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">Seed 20261229 · 52 ISO weeks</text>
   </g>
 
   <g id="node-raw-csv">
-    <rect x="50" y="310" width="297" height="106" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-    <text x="66" y="337" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#1e293b">data/raw/*.csv</text>
-    <line x1="50" y1="348" x2="347" y2="348" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="66" y="370" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">9 normalized star-schema files</text>
-    <text x="66" y="392" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#475569">36 SKUs · 15 distributors · 120 stores</text>
+    <rect x="50" y="310" width="297" height="106" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <text x="64" y="337" font-family="Consolas, monospace" font-size="15.5" font-weight="700" fill="#0f172a">data/raw/*.csv</text>
+    <line x1="50" y1="348" x2="347" y2="348" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="64" y="371" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#0f172a">9 normalized star-schema files</text>
+    <text x="64" y="393" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">36 SKUs · 15 distributors · 120 stores</text>
   </g>
 
   <!-- Database Cylinder Box -->
   <g id="node-sqlite-db">
     <!-- Cylinder body -->
-    <path d="M 50 478 L 50 670 A 148.5 16 0 0 0 347 670 L 347 478 Z" fill="#ffffff" stroke="#0f3d5e" stroke-width="2"/>
+    <path d="M 50 478 L 50 670 A 148.5 16 0 0 0 347 670 L 347 478 Z" fill="#ffffff" stroke="#0f3d5e" stroke-width="2.2"/>
     <!-- Cylinder top cap -->
-    <path d="M 50 478 A 148.5 16 0 0 1 347 478 A 148.5 16 0 0 1 50 478 Z" fill="#eef3f7" stroke="#0f3d5e" stroke-width="2"/>
+    <path d="M 50 478 A 148.5 16 0 0 1 347 478 A 148.5 16 0 0 1 50 478 Z" fill="#e2ecf4" stroke="#0f3d5e" stroke-width="2.2"/>
     <!-- Inner DB Details -->
-    <text x="66" y="519" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f3d5e">data/ops_command_center.db</text>
-    <line x1="64" y1="531" x2="333" y2="531" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="66" y="553" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1e293b">Fact tables: 170,491 rows</text>
-    <text x="66" y="575" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1e293b">Dim tables: 535 rows</text>
-    <text x="66" y="597" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f3d5e">Total: 171,026 rows</text>
-    <line x1="64" y1="609" x2="333" y2="609" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="66" y="628" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#475569">DDL MIRRORS:</text>
-    <text x="66" y="646" font-family="Consolas, monospace" font-size="12.5" fill="#334155">01_schema_postgres.sql</text>
-    <text x="66" y="663" font-family="Consolas, monospace" font-size="12.5" fill="#334155">01_schema_bigquery.sql</text>
+    <text x="64" y="519" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#0f3d5e">data/ops_command_center.db</text>
+    <line x1="64" y1="531" x2="333" y2="531" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="64" y="553" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Fact tables: 170,491 rows</text>
+    <text x="64" y="575" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#0f172a">Dim tables: 535 rows</text>
+    <text x="64" y="597" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f3d5e">Total: 171,026 rows</text>
+    <line x1="64" y1="609" x2="333" y2="609" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="64" y="628" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#0f172a">DDL MIRRORS:</text>
+    <text x="64" y="646" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">01_schema_postgres.sql</text>
+    <text x="64" y="663" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">01_schema_bigquery.sql</text>
   </g>
-  <text x="198" y="712" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Gitignored binary; rebuilt via generate_dataset.py</text>
+  <text x="198" y="712" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">Gitignored binary; rebuilt via generate_dataset.py</text>
 
   <!-- ==================== STAGE 2 NODES ==================== -->
   <g id="node-kpi-views">
-    <rect x="428" y="170" width="329" height="122" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-    <rect x="428" y="170" width="329" height="4" fill="#0f3d5e"/>
-    <text x="444" y="199" font-family="Consolas, monospace" font-size="15.5" font-weight="700" fill="#0f3d5e">sql/02_kpi_views.sql</text>
-    <line x1="428" y1="210" x2="757" y2="210" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="444" y="233" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#1e293b">6 SQL KPI Views</text>
-    <text x="444" y="256" font-family="Consolas, monospace" font-size="12" fill="#475569">exec_kpis · dist_scorecard · aging_alerts</text>
-    <text x="444" y="275" font-family="Consolas, monospace" font-size="12" fill="#475569">funnel_summary · returns · risk_ranked</text>
+    <rect x="428" y="170" width="329" height="122" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <rect x="428" y="170" width="329" height="6" fill="#0f3d5e"/>
+    <text x="444" y="200" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#0f3d5e">sql/02_kpi_views.sql</text>
+    <line x1="428" y1="211" x2="757" y2="211" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="444" y="234" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">6 SQL KPI Views</text>
+    <text x="444" y="257" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#0f172a">exec_kpis · dist_scorecard · aging_alerts</text>
+    <text x="444" y="276" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#0f172a">funnel_summary · returns · risk_ranked</text>
   </g>
 
   <!-- Supply & Revenue Box -->
   <g id="node-supply-rev">
-    <rect x="448" y="338" width="309" height="154" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-    <rect x="448" y="338" width="5" height="154" fill="#b91c1c"/>
-    <text x="466" y="365" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#b91c1c">Supply &amp; Revenue</text>
-    <line x1="453" y1="376" x2="757" y2="376" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="466" y="400" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">Net Revenue: INR 223.85 Cr</text>
-    <text x="466" y="420" font-family="Consolas, monospace" font-size="12.5" fill="#475569">381,118 units sold</text>
-    <text x="466" y="443" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1e293b">Stockout: 9.20% overall</text>
-    <text x="466" y="463" font-family="Consolas, monospace" font-size="12" fill="#b91c1c">29.04% Festive W42-46 vs 7.08%</text>
-    <text x="466" y="482" font-family="Consolas, monospace" font-size="12.5" fill="#334155">PO Fill: 94.86% | OTIF: 75.56%</text>
+    <rect x="448" y="338" width="309" height="154" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <rect x="448" y="338" width="6" height="154" fill="#b91c1c"/>
+    <text x="466" y="365" font-family="Arial, Helvetica, sans-serif" font-size="16.5" font-weight="700" fill="#b91c1c">Supply &amp; Revenue</text>
+    <line x1="454" y1="376" x2="757" y2="376" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="466" y="400" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Net Revenue: INR 223.85 Cr</text>
+    <text x="466" y="420" font-family="Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">381,118 units sold</text>
+    <text x="466" y="443" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Stockout: 9.20% overall</text>
+    <text x="466" y="463" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#b91c1c">29.04% Festive W42-46 vs 7.08%</text>
+    <text x="466" y="482" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">PO Fill: 94.86% | OTIF: 75.56%</text>
   </g>
 
   <!-- Funnel & Returns Box -->
   <g id="node-funnel-ret">
-    <rect x="448" y="528" width="309" height="154" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-    <rect x="448" y="528" width="5" height="154" fill="#0f3d5e"/>
-    <text x="466" y="555" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f3d5e">Funnel &amp; Returns</text>
-    <line x1="453" y1="566" x2="757" y2="566" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="466" y="590" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">Conversion: 40.89%</text>
-    <text x="466" y="610" font-family="Consolas, monospace" font-size="12" fill="#b91c1c">-14.02 pp at 3+ OOS SKUs</text>
-    <text x="466" y="629" font-family="Consolas, monospace" font-size="12" fill="#475569">43.97% -&gt; 39.85% -&gt; 29.95%</text>
-    <text x="466" y="651" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Returns: 2.85% | 90+d: INR 12.12 L</text>
-    <text x="466" y="670" font-family="Consolas, monospace" font-size="12" fill="#334155">SH-104 transit: 140 units (D05)</text>
+    <rect x="448" y="528" width="309" height="154" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <rect x="448" y="528" width="6" height="154" fill="#0f3d5e"/>
+    <text x="466" y="555" font-family="Arial, Helvetica, sans-serif" font-size="16.5" font-weight="700" fill="#0f3d5e">Funnel &amp; Returns</text>
+    <line x1="454" y1="566" x2="757" y2="566" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="466" y="590" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Conversion: 40.89%</text>
+    <text x="466" y="610" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#b91c1c">-14.02 pp at 3+ OOS SKUs</text>
+    <text x="466" y="629" font-family="Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a">43.97% -&gt; 39.85% -&gt; 29.95%</text>
+    <text x="466" y="651" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Returns: 2.85% | 90+d: INR 12.12 L</text>
+    <text x="466" y="670" font-family="Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a">SH-104 transit: 140 units (D05)</text>
   </g>
-  <text x="592" y="720" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Verified via SQLite mirror + modal delay SQL</text>
+  <text x="592" y="720" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">Verified via SQLite mirror + modal delay SQL</text>
 
   <!-- ==================== STAGE 3 NODES ==================== -->
   <g id="node-memo-gen">
-    <rect x="838" y="170" width="329" height="122" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-    <text x="854" y="197" font-family="Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f3d5e">genai/weekly_ops_memo.py</text>
-    <line x1="838" y1="208" x2="1167" y2="208" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="854" y="230" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">SQL-grounded deterministic fallback</text>
-    <text x="854" y="251" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#475569">Optional Gemini / OpenAI API key</text>
-    <text x="854" y="274" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#1e293b">Out: weekly_ops_memo_W52.md</text>
+    <rect x="838" y="170" width="329" height="122" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <text x="854" y="197" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#0f3d5e">genai/weekly_ops_memo.py</text>
+    <line x1="838" y1="208" x2="1167" y2="208" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="854" y="230" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#0f172a">SQL-grounded deterministic fallback</text>
+    <text x="854" y="252" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">Optional Gemini / OpenAI API key</text>
+    <text x="854" y="275" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">Out: weekly_ops_memo_W52.md</text>
   </g>
 
   <g id="node-hitl-queue">
-    <rect x="838" y="330" width="329" height="118" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-    <text x="854" y="357" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1e293b">hitl_action_queue.json</text>
-    <text x="854" y="374" font-family="Consolas, monospace" font-size="11.5" fill="#475569">genai/output/hitl_action_queue.json</text>
-    <line x1="838" y1="384" x2="1167" y2="384" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="854" y="406" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">Default status: PENDING_REVIEW</text>
-    <text x="854" y="428" font-family="Consolas, monospace" font-size="12.5" fill="#b91c1c">W52: PA-101, PC-103, PC-108</text>
+    <rect x="838" y="330" width="329" height="118" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <text x="854" y="357" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#0f172a">hitl_action_queue.json</text>
+    <text x="854" y="375" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#0f172a">genai/output/hitl_action_queue.json</text>
+    <line x1="838" y1="385" x2="1167" y2="385" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="854" y="407" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Default status: PENDING_REVIEW</text>
+    <text x="854" y="429" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#b91c1c">W52: PA-101, PC-103, PC-108</text>
   </g>
 
   <!-- Decision Diamond: Manager Review? -->
   <g id="node-diamond">
-    <polygon points="1002.5,498 1132,582 1002.5,666 873,582" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
-    <text x="1002.5" y="574" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#14532d">Manager Review?</text>
-    <text x="1002.5" y="596" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#166534">--approve CLI</text>
-    <text x="1002.5" y="614" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#166534">sop_playbook.md</text>
+    <polygon points="1002.5,498 1132,582 1002.5,666 873,582" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+    <text x="1002.5" y="574" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Manager Review?</text>
+    <text x="1002.5" y="596" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#14532d">--approve CLI</text>
+    <text x="1002.5" y="615" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="400" fill="#14532d">sop_playbook.md</text>
   </g>
-
-  <!-- Branch labels -->
-  <rect x="927" y="684" width="151" height="24" rx="2" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
-  <text x="1002.5" y="700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">NO: Hold &amp; Re-audit</text>
-
-  <rect x="1136" y="446" width="84" height="36" rx="2" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
-  <text x="1178" y="461" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">YES:</text>
-  <text x="1178" y="475" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">Approved</text>
 
   <!-- ==================== STAGE 4 NODES ==================== -->
   <g id="node-index-html">
-    <rect x="1248" y="206" width="302" height="196" rx="4" fill="#ffffff" stroke="#0f3d5e" stroke-width="2"/>
+    <rect x="1248" y="206" width="302" height="196" rx="4" fill="#ffffff" stroke="#0f3d5e" stroke-width="2.5"/>
     <rect x="1248" y="206" width="302" height="30" rx="2" fill="#0f3d5e"/>
-    <text x="1264" y="226" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">LIVE APP  ·  GITHUB PAGES</text>
-    <text x="1264" y="263" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#0f3d5e">index.html</text>
-    <text x="1264" y="282" font-family="Consolas, monospace" font-size="11.5" fill="#475569">bi/command_center_dashboard.html</text>
-    <line x1="1248" y1="294" x2="1550" y2="294" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="1264" y="317" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#1e293b">Zero backend · self-contained JSON</text>
-    <text x="1264" y="339" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Filters, Scorecard, Funnel,</text>
-    <text x="1264" y="359" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Aging, Returns &amp; Triage tabs</text>
-    <text x="1264" y="386" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#15803d">HTTP 200 · main / (root)</text>
+    <text x="1264" y="226" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#ffffff">LIVE APP  ·  GITHUB PAGES</text>
+    <text x="1264" y="264" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#0f3d5e">index.html</text>
+    <text x="1264" y="283" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#0f172a">bi/command_center_dashboard.html</text>
+    <line x1="1248" y1="295" x2="1550" y2="295" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="1264" y="318" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Zero backend · self-contained JSON</text>
+    <text x="1264" y="340" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">Filters, Scorecard, Funnel,</text>
+    <text x="1264" y="360" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">Aging, Returns &amp; Triage tabs</text>
+    <text x="1264" y="387" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#15803d">HTTP 200 · main / (root)</text>
   </g>
 
   <g id="node-verify">
-    <rect x="1248" y="452" width="302" height="168" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-    <rect x="1248" y="452" width="5" height="168" fill="#15803d"/>
-    <text x="1266" y="479" font-family="Consolas, monospace" font-size="14.5" font-weight="700" fill="#15803d">tests/verify_pipeline.py</text>
-    <line x1="1253" y1="490" x2="1550" y2="490" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="1266" y="513" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1e293b">CSV/SQLite parity (171,026)</text>
-    <text x="1266" y="535" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Zero orphan FK &amp; invariant checks</text>
-    <text x="1266" y="557" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">6 KPI views &amp; anomaly verification</text>
-    <text x="1266" y="579" font-family="Consolas, monospace" font-size="12" fill="#334155">JS syntax check (node --check)</text>
-    <text x="1266" y="601" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">HITL --approve CLI round-trip</text>
+    <rect x="1248" y="452" width="302" height="168" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <rect x="1248" y="452" width="6" height="168" fill="#15803d"/>
+    <text x="1266" y="479" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#15803d">tests/verify_pipeline.py</text>
+    <line x1="1254" y1="490" x2="1550" y2="490" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="1266" y="513" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">CSV/SQLite parity (171,026)</text>
+    <text x="1266" y="535" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">Zero orphan FK &amp; invariant checks</text>
+    <text x="1266" y="557" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">6 KPI views &amp; anomaly verification</text>
+    <text x="1266" y="579" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">JS syntax check (node --check)</text>
+    <text x="1266" y="601" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">HITL --approve CLI round-trip</text>
   </g>
 
   <g id="node-archive">
-    <rect x="1248" y="646" width="302" height="80" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,3"/>
-    <text x="1264" y="669" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#475569">LEGACY COLAB ISOLATED</text>
-    <text x="1264" y="691" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#334155">archive/colab_starter/</text>
-    <text x="1264" y="712" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">8,640-row prototype (linguist-vendored)</text>
+    <rect x="1248" y="646" width="302" height="80" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="1264" y="669" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">LEGACY COLAB ISOLATED</text>
+    <text x="1264" y="691" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">archive/colab_starter/</text>
+    <text x="1264" y="712" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">8,640-row prototype (linguist-vendored)</text>
   </g>
 
   <!-- ==================== STRICT ORTHOGONAL CONNECTORS (M/H/V ONLY) ==================== -->
-  <g id="orthogonal-arrows" fill="none" stroke="#334155" stroke-width="2">
+  <g id="orthogonal-arrows" fill="none" stroke="#1e293b" stroke-width="2.5">
     <!-- Stage 1 vertical chain -->
-    <path d="M 198.5 266 V 302"/>
-    <path d="M 198.5 416 V 454"/>
+    <path d="M 198.5 266 V 300"/>
+    <path d="M 198.5 416 V 452"/>
 
     <!-- Stage 1 DB -> Stage 2 sql/02_kpi_views.sql -->
-    <path d="M 347 568 H 388 V 231 H 420"/>
+    <path d="M 347 568 H 388 V 231 H 418"/>
 
     <!-- Stage 2 sql/02_kpi_views.sql -> Supply & Revenue + Funnel & Returns (clean left bus) -->
-    <path d="M 428 272 H 420 V 605 H 440"/>
-    <path d="M 420 415 H 440"/>
+    <path d="M 428 272 H 420 V 605 H 438"/>
+    <path d="M 420 415 H 438"/>
 
     <!-- Stage 2 sql/02_kpi_views.sql -> TOP HIGHWAY -> Stage 4 index.html (bi/dashboard_compact.json) -->
-    <path d="M 757 188 H 790 V 149 H 1399 V 198"/>
+    <path d="M 757 188 H 790 V 152 H 1399 V 196"/>
 
     <!-- Stage 2 metric boxes -> Stage 3 genai/weekly_ops_memo.py -->
-    <path d="M 757 415 H 796 V 231 H 830"/>
+    <path d="M 757 415 H 796 V 231 H 828"/>
     <path d="M 757 605 H 796 V 415"/>
 
     <!-- Stage 3 vertical chain -->
-    <path d="M 1002.5 292 V 322"/>
-    <path d="M 1002.5 448 V 490"/>
+    <path d="M 1002.5 292 V 320"/>
+    <path d="M 1002.5 448 V 488"/>
 
     <!-- Diamond NO feedback loop -> back to hitl_action_queue.json left side -->
-    <path d="M 1002.5 666 V 718 H 828 V 389 H 832" stroke="#b91c1c"/>
+    <path d="M 1002.5 666 V 718 H 828 V 389 H 830" stroke="#b91c1c" stroke-width="2.5"/>
 
     <!-- Diamond YES branch -> Stage 4 index.html -->
-    <path d="M 1132 582 H 1208 V 304 H 1240" stroke="#15803d"/>
+    <path d="M 1132 582 H 1196 V 304 H 1238" stroke="#15803d" stroke-width="2.5"/>
 
     <!-- Stage 4 index.html -> verify_pipeline.py (verification link) -->
-    <path d="M 1399 402 V 444" stroke="#15803d" stroke-dasharray="4,3"/>
+    <path d="M 1399 402 V 442" stroke="#15803d" stroke-width="2.5" stroke-dasharray="5,3"/>
   </g>
 
-  <!-- Connector Labels (white/tinted opaque masks drawn ABOVE arrows) -->
-  <rect x="920" y="138" width="184" height="20" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="1012" y="152" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f3d5e">bi/dashboard_compact.json</text>
+  <!-- Connector Labels (opaque masks drawn ABOVE arrows; EXACTLY one YES and one NO pill) -->
+  <g id="connector-labels">
+    <rect x="916" y="142" width="192" height="21" rx="2" fill="#ffffff" stroke="#0f3d5e" stroke-width="1.2"/>
+    <text x="1012" y="156" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f3d5e">bi/dashboard_compact.json</text>
 
-  <rect x="927" y="681" width="151" height="24" rx="2" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-  <text x="1002.5" y="697" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">NO: Hold &amp; Re-audit</text>
+    <rect x="920" y="681" width="165" height="26" rx="2" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="1002.5" y="698" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">NO: Hold &amp; Re-audit</text>
 
-  <rect x="1171" y="424" width="74" height="36" rx="2" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
-  <text x="1208" y="439" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">YES:</text>
-  <text x="1208" y="453" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">Approved</text>
+    <rect x="1142" y="458" width="102" height="26" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="1193" y="475" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">YES: Approved</text>
+  </g>
 
   <!-- Triangular Arrowheads -->
   <g id="arrowheads">
     <!-- Stage 1 -->
-    <polygon points="198.5,310 193.5,300 203.5,300" fill="#334155"/>
-    <polygon points="198.5,462 193.5,452 203.5,452" fill="#334155"/>
+    <polygon points="198.5,310 192.5,299 204.5,299" fill="#1e293b"/>
+    <polygon points="198.5,462 192.5,451 204.5,451" fill="#1e293b"/>
     <!-- Stage 1 -> Stage 2 -->
-    <polygon points="428,231 418,226 418,236" fill="#334155"/>
+    <polygon points="428,231 417,225 417,237" fill="#1e293b"/>
     <!-- Stage 2 bus -->
-    <polygon points="448,415 438,410 438,420" fill="#334155"/>
-    <polygon points="448,605 438,600 438,610" fill="#334155"/>
+    <polygon points="448,415 437,409 437,421" fill="#1e293b"/>
+    <polygon points="448,605 437,599 437,611" fill="#1e293b"/>
     <!-- Top highway -> index.html -->
-    <polygon points="1399,206 1394,196 1404,196" fill="#334155"/>
+    <polygon points="1399,206 1393,195 1405,195" fill="#1e293b"/>
     <!-- Stage 2 -> Stage 3 -->
-    <polygon points="838,231 828,226 828,236" fill="#334155"/>
+    <polygon points="838,231 827,225 827,237" fill="#1e293b"/>
     <!-- Stage 3 vertical -->
-    <polygon points="1002.5,330 997.5,320 1007.5,320" fill="#334155"/>
-    <polygon points="1002.5,498 997.5,488 1007.5,488" fill="#334155"/>
+    <polygon points="1002.5,330 996.5,319 1008.5,319" fill="#1e293b"/>
+    <polygon points="1002.5,498 996.5,487 1008.5,487" fill="#1e293b"/>
     <!-- Diamond NO -> hitl queue -->
-    <polygon points="838,389 828,384 828,394" fill="#b91c1c"/>
+    <polygon points="838,389 827,383 827,395" fill="#b91c1c"/>
     <!-- Diamond YES -> index.html -->
-    <polygon points="1248,304 1238,299 1238,309" fill="#15803d"/>
+    <polygon points="1248,304 1237,298 1237,310" fill="#15803d"/>
     <!-- index.html -> verify -->
-    <polygon points="1399,452 1394,442 1404,442" fill="#15803d"/>
+    <polygon points="1399,452 1393,441 1405,441" fill="#15803d"/>
   </g>
 
   <!-- ==================== BOTTOM LEGEND BAR ==================== -->
   <g id="legend-bar">
-    <line x1="32" y1="802" x2="1568" y2="802" stroke="#cbd5e1" stroke-width="1.2"/>
+    <line x1="32" y1="802" x2="1568" y2="802" stroke="#0f172a" stroke-width="1.5"/>
 
     <!-- Solid line + arrow -->
-    <line x1="56" y1="831" x2="96" y2="831" stroke="#334155" stroke-width="2"/>
-    <polygon points="102,831 92,826 92,836" fill="#334155"/>
-    <text x="114" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Data / Execution flow</text>
+    <line x1="52" y1="831" x2="92" y2="831" stroke="#1e293b" stroke-width="2.5"/>
+    <polygon points="100,831 89,825 89,837" fill="#1e293b"/>
+    <text x="112" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Data / Execution flow</text>
 
     <!-- Dashed box -->
-    <rect x="294" y="821" width="32" height="20" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="338" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Pipeline stage</text>
+    <rect x="294" y="821" width="32" height="20" rx="2" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="338" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Pipeline stage</text>
 
     <!-- Diamond -->
-    <polygon points="484,820 500,831 484,842 468,831" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
-    <text x="512" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Manual approval gate</text>
+    <polygon points="484,820 500,831 484,842 468,831" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+    <text x="512" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Manual approval gate</text>
 
     <!-- Red bar -->
-    <rect x="692" y="821" width="6" height="20" fill="#b91c1c"/>
-    <text x="710" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Exception risk</text>
+    <rect x="696" y="821" width="6" height="20" fill="#b91c1c"/>
+    <text x="714" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Exception risk</text>
 
     <!-- Green bar -->
-    <rect x="844" y="821" width="6" height="20" fill="#15803d"/>
-    <text x="862" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Verified / Approved</text>
+    <rect x="850" y="821" width="6" height="20" fill="#15803d"/>
+    <text x="868" y="835" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Verified / Approved</text>
 
     <!-- Right-aligned source label -->
-    <text x="1568" y="835" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#64748b">Source: github.com/sumantapani-pm/distributor-ops-command-center</text>
+    <text x="1568" y="835" text-anchor="end" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">Source: github.com/sumantapani-pm/distributor-ops-command-center</text>
   </g>
 </svg>
