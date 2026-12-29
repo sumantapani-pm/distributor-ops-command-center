@@ -1,4 +1,5 @@
-# Distributor & Inventory Operations Command Center
+# RupeeRisk Ops: Context-Aware Distributor Triage & Revenue-at-Risk Engine
+
 
 An end-to-end retail and distributor operations analytics project built with Python, SQLite (MySQL-compatible SQL), Matplotlib, and automated weekly risk memo generation. Built entirely on **100% synthetic data** (zero proprietary company data) to model multi-distributor inventory shortages, fill rates, promoter conversion, and revenue at risk.
 
