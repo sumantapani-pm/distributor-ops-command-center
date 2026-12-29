@@ -1,17 +1,14 @@
-# RupeeRisk Ops: Context-Aware Distributor Triage & Revenue-at-Risk Engine
+# RupeeRisk Ops
 
-> **Disclosure:** Built on **Helio Retail Systems** (100% synthetic data, zero proprietary employer or customer data). Problem framing, SQL validation, and operational recommendations are owned and reviewed by **Sumanta Pani**, with AI-assisted coding used during build.
+Context-Aware Distributor Triage & Revenue-at-Risk Engine
 
-- **Live WBR Dashboard (GitHub Pages):** [https://sumantapani-pm.github.io/distributor-ops-command-center/](https://sumantapani-pm.github.io/distributor-ops-command-center/)
-- **Source Repository:** [https://github.com/sumantapani-pm/distributor-ops-command-center](https://github.com/sumantapani-pm/distributor-ops-command-center)
-- **Case Study & PRD:** [docs/PRD_CASE_STUDY.md](docs/PRD_CASE_STUDY.md)
-- **Weekly Review Memo:** [genai/output/weekly_ops_memo_W52.md](genai/output/weekly_ops_memo_W52.md)
+**[Live WBR Dashboard](https://sumantapani-pm.github.io/distributor-ops-command-center/)** | **[Case Study & PRD](docs/PRD_CASE_STUDY.md)** | **[W52 Ops Brief](genai/output/weekly_ops_memo_W52.md)** | **[SQL KPI Views](sql/02_kpi_views.sql)**
 
----
+*Disclosure: Built on Helio Retail Systems (100% synthetic data, zero proprietary data); Sumanta Pani owns problem framing, SQL validation, and operational recommendations, with AI-assisted coding used during build.*
 
-## Why I Built This
+Counting raw stockout events in multi-tier retail distribution hides where revenue and field promoter ROI are actually lost, so RupeeRisk Ops converts weekly inventory, purchase order, sell-through, promoter funnel, and return logs into a SQL-backed Weekly Business Review (WBR) dashboard and human-reviewed triage queue. Across a 171,026-row synthetic retail star schema, it tracks INR 223.85 Cr in net sell-through revenue, a 9.20% overall stockout rate, and a 14.02 pp drop in promoter conversion when categories hit 3+ OOS SKUs.
 
-Across multi-tier retail and consumer electronics distribution, counting raw stockout events hides where revenue and promoter ROI are lost. RupeeRisk Ops translates weekly distributor, store sell-through, purchase order, promoter funnel, and return logs into a single SQL-backed Weekly Business Review (WBR) scorecard and a human-reviewed triage queue.
+**Tech Stack:** Python · SQLite · PostgreSQL · BigQuery · SQL KPI Views · Standalone HTML/JS · GitHub Pages
 
 ---
 
