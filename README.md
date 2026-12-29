@@ -21,7 +21,9 @@ Total estimated revenue at risk across all 6 SKUs: **INR 876.06 Lakhs (INR 8.76 
 
 ## Charts
 [chart_stockout_by_distributor.png]
+
 [chart_lost_revenue_by_sku.png]
+
 
 ## Repository Contents
 - `01_distributor_ops_command_center.ipynb` : Google Colab notebook generating synthetic data (8 distributors, 6 SKUs, 180 days = 8,640 rows), SQLite KPI queries, charts, and automated weekly ops memo.
