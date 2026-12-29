@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 920" width="1600" height="920" role="img" aria-label="RupeeRisk Ops architecture overview diagram">
+  <!-- Background Canvas -->
+  <rect x="0" y="0" width="1600" height="920" fill="#f4f5f7"/>
+
+  <!-- Subtle Structural Guide Lines (pure vector, zero CSS filter) -->
+  <rect x="20" y="12" width="1560" height="896" rx="16" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header Strip -->
+  <g id="header">
+    <rect x="40" y="24" width="1520" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="40" y="24" width="8" height="84" rx="4" fill="#0f3d5e"/>
+    <text x="72" y="60" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#0f3d5e">RupeeRisk Ops</text>
+    <text x="72" y="86" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#475569">Turns 171,026 synthetic retail rows into SQL-backed WBR KPIs and human-approved actions.</text>
+
+    <!-- Right Header Badge -->
+    <rect x="1044" y="46" width="492" height="40" rx="20" fill="#eef3f7" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="1068" cy="66" r="5" fill="#15803d"/>
+    <text x="1084" y="71" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0f3d5e">100% SYNTHETIC DATA  |  Helio Retail Systems · 52 ISO Weeks</text>
+  </g>
+
+  <!-- Cubic Bezier Connector Paths: Left Column <-> Center Hub -->
+  <g id="connectors-left" fill="none" stroke-linecap="round">
+    <path d="M 496 212 C 556 212, 556 424, 616 424" stroke="#2563eb" stroke-width="2.4"/>
+    <path d="M 496 388 C 556 388, 556 456, 616 456" stroke="#0d9488" stroke-width="2.4"/>
+    <path d="M 496 564 C 556 564, 556 492, 616 492" stroke="#b91c1c" stroke-width="2.4"/>
+    <path d="M 496 740 C 556 740, 556 524, 616 524" stroke="#d97706" stroke-width="2.4"/>
+  </g>
+
+  <!-- Cubic Bezier Connector Paths: Center Hub <-> Right Column -->
+  <g id="connectors-right" fill="none" stroke-linecap="round">
+    <path d="M 984 424 C 1044 424, 1044 212, 1104 212" stroke="#7c3aed" stroke-width="2.4"/>
+    <path d="M 984 456 C 1044 456, 1044 388, 1104 388" stroke="#15803d" stroke-width="2.4"/>
+    <path d="M 984 492 C 1044 492, 1044 564, 1104 564" stroke="#0f3d5e" stroke-width="2.4"/>
+    <path d="M 984 524 C 1044 524, 1044 740, 1104 740" stroke="#4f46e5" stroke-width="2.4"/>
+  </g>
+
+  <!-- Center Hub -->
+  <g id="center-hub">
+    <rect x="602" y="344" width="396" height="260" rx="22" fill="#e6edf3" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="616" y="358" width="368" height="232" rx="18" fill="#0f3d5e"/>
+
+    <!-- Center Database / Layers Icon -->
+    <g transform="translate(772, 384)" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="4" y="6" width="48" height="12" rx="6" fill="#1e4f73"/>
+      <path d="M 4 12 L 4 24 C 4 27.3 14.7 30 28 30 C 41.3 30 52 27.3 52 24 L 52 12"/>
+      <path d="M 4 24 L 4 36 C 4 39.3 14.7 42 28 42 C 41.3 42 52 39.3 52 36 L 52 24"/>
+      <circle cx="42" cy="12" r="1.5" fill="#bfdbfe" stroke="none"/>
+      <circle cx="42" cy="24" r="1.5" fill="#bfdbfe" stroke="none"/>
+      <circle cx="42" cy="36" r="1.5" fill="#bfdbfe" stroke="none"/>
+    </g>
+
+    <text x="800" y="460" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#ffffff">Core Ops Engine</text>
+    <text x="800" y="488" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#dbeafe">SQL Star Schema · Deterministic Rebuild</text>
+    <text x="800" y="510" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Seed 20261229 · 171,026 Rows · 6 KPI Views</text>
+
+    <!-- Hub Pill -->
+    <rect x="648" y="528" width="304" height="36" rx="18" fill="#1a527a" stroke="#4780a8" stroke-width="1"/>
+    <text x="800" y="551" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">36 SKUs · 15 Distributors · 120 Stores</text>
+
+    <!-- Hub Anchor Dots -->
+    <circle cx="616" cy="424" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+    <circle cx="616" cy="456" r="5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+    <circle cx="616" cy="492" r="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+    <circle cx="616" cy="524" r="5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+
+    <circle cx="984" cy="424" r="5" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+    <circle cx="984" cy="456" r="5" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+    <circle cx="984" cy="492" r="5" fill="#ffffff" stroke="#0f3d5e" stroke-width="2.5"/>
+    <circle cx="984" cy="524" r="5" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+  </g>
+
+  <!-- ==================== LEFT COLUMN ==================== -->
+
+  <!-- Card L1: Data Generation -->
+  <g id="card-data-gen">
+    <rect x="40" y="134" width="456" height="156" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M 40 146 A 12 12 0 0 1 52 134 L 484 134 A 12 12 0 0 1 496 146 L 496 180 L 40 180 Z" fill="#eff6ff"/>
+    <line x1="40" y1="180" x2="496" y2="180" stroke="#dbeafe" stroke-width="1"/>
+    <rect x="60" y="144" width="26" height="26" rx="6" fill="#2563eb"/>
+    <path d="M 67 161 L 79 161 M 67 156 L 79 156 M 67 151 L 79 151" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <text x="98" y="162" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">Data Generation</text>
+
+    <circle cx="64" cy="202" r="3" fill="#2563eb"/>
+    <text x="76" y="206" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">data/generate_dataset.py (seed 20261229)</text>
+    <circle cx="64" cy="226" r="3" fill="#2563eb"/>
+    <text x="76" y="230" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">9 normalized CSVs in data/raw/</text>
+    <circle cx="64" cy="250" r="3" fill="#2563eb"/>
+    <text x="76" y="254" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">5 fact tables: 170,491 rows (+535 dim = 171,026)</text>
+    <circle cx="64" cy="274" r="3" fill="#2563eb"/>
+    <text x="76" y="278" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Sell-through, inventory, funnel, POs, returns</text>
+    <circle cx="496" cy="212" r="4.5" fill="#2563eb"/>
+  </g>
+
+  <!-- Card L2: Storage & SQL Layer -->
+  <g id="card-sql-layer">
+    <rect x="40" y="310" width="456" height="156" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M 40 322 A 12 12 0 0 1 52 310 L 484 310 A 12 12 0 0 1 496 322 L 496 356 L 40 356 Z" fill="#f0fdfa"/>
+    <line x1="40" y1="356" x2="496" y2="356" stroke="#ccfbf1" stroke-width="1"/>
+    <rect x="60" y="320" width="26" height="26" rx="6" fill="#0d9488"/>
+    <rect x="66" y="326" width="14" height="5" rx="2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 66 333 L 80 333 M 66 339 L 80 339" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="98" y="338" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#134e4a">Storage &amp; SQL Layer</text>
+
+    <circle cx="64" cy="378" r="3" fill="#0d9488"/>
+    <text x="76" y="382" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">data/ops_command_center.db (SQLite)</text>
+    <circle cx="64" cy="402" r="3" fill="#0d9488"/>
+    <text x="76" y="406" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">sql/01_schema_postgres.sql DDL</text>
+    <circle cx="64" cy="426" r="3" fill="#0d9488"/>
+    <text x="76" y="430" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">sql/01_schema_bigquery.sql DDL</text>
+    <circle cx="64" cy="450" r="3" fill="#0d9488"/>
+    <text x="76" y="454" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">sql/02_kpi_views.sql (6 KPI views)</text>
+    <circle cx="496" cy="388" r="4.5" fill="#0d9488"/>
+  </g>
+
+  <!-- Card L3: Supply & Revenue Signals -->
+  <g id="card-supply-signals">
+    <rect x="40" y="486" width="456" height="156" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M 40 498 A 12 12 0 0 1 52 486 L 484 486 A 12 12 0 0 1 496 498 L 496 532 L 40 532 Z" fill="#fef2f2"/>
+    <line x1="40" y1="532" x2="496" y2="532" stroke="#fecaca" stroke-width="1"/>
+    <rect x="60" y="496" width="26" height="26" rx="6" fill="#b91c1c"/>
+    <path d="M 66 514 L 71 508 L 75 511 L 80 503" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="98" y="514" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#7f1d1d">Supply &amp; Revenue Signals</text>
+
+    <circle cx="64" cy="554" r="3" fill="#b91c1c"/>
+    <text x="76" y="558" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">INR 223.85 Cr net revenue (381,118 units)</text>
+    <circle cx="64" cy="578" r="3" fill="#b91c1c"/>
+    <text x="76" y="582" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">9.20% overall stockout rate</text>
+    <circle cx="64" cy="602" r="3" fill="#b91c1c"/>
+    <text x="76" y="606" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">29.04% Festive W42-46 vs 7.08% baseline</text>
+    <circle cx="64" cy="626" r="3" fill="#b91c1c"/>
+    <text x="76" y="630" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">94.86% PO fill rate · 75.56% OTIF</text>
+    <circle cx="496" cy="564" r="4.5" fill="#b91c1c"/>
+  </g>
+
+  <!-- Card L4: Funnel & Returns Impact -->
+  <g id="card-funnel-returns">
+    <rect x="40" y="662" width="456" height="156" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M 40 674 A 12 12 0 0 1 52 662 L 484 662 A 12 12 0 0 1 496 674 L 496 708 L 40 708 Z" fill="#fffbeb"/>
+    <line x1="40" y1="708" x2="496" y2="708" stroke="#fde68a" stroke-width="1"/>
+    <rect x="60" y="672" width="26" height="26" rx="6" fill="#d97706"/>
+    <path d="M 66 679 L 80 679 L 75 685 L 75 691 L 71 690 L 71 685 Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="98" y="690" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#78350f">Funnel &amp; Returns Impact</text>
+
+    <circle cx="64" cy="730" r="3" fill="#d97706"/>
+    <text x="76" y="734" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">40.89% demo-to-sale conversion</text>
+    <circle cx="64" cy="754" r="3" fill="#d97706"/>
+    <text x="76" y="758" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">-14.02 pp drop at 3+ OOS (43.97% to 29.95%)</text>
+    <circle cx="64" cy="778" r="3" fill="#d97706"/>
+    <text x="76" y="782" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">2.85% return rate · INR 12.12 L 90+d aging</text>
+    <circle cx="64" cy="802" r="3" fill="#d97706"/>
+    <text x="76" y="806" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">140 transit-damaged SH-104 units (D05)</text>
+    <circle cx="496" cy="740" r="4.5" fill="#d97706"/>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN ==================== -->
+
+  <!-- Card R1: Weekly Ops Brief -->
+  <g id="card-ops-brief">
+    <rect x="1104" y="134" width="456" height="156" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M 1104 146 A 12 12 0 0 1 1116 134 L 1548 134 A 12 12 0 0 1 1560 146 L 1560 180 L 1104 180 Z" fill="#f5f3ff"/>
+    <line x1="1104" y1="180" x2="1560" y2="180" stroke="#ddd6fe" stroke-width="1"/>
+    <rect x="1124" y="144" width="26" height="26" rx="6" fill="#7c3aed"/>
+    <rect x="1131" y="150" width="12" height="14" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 1134 155 L 1140 155 M 1134 159 L 1140 159" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="1162" y="162" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#4c1d95">Weekly Ops Brief</text>
+
+    <circle cx="1128" cy="202" r="3" fill="#7c3aed"/>
+    <text x="1140" y="206" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">genai/weekly_ops_memo.py generator</text>
+    <circle cx="1128" cy="226" r="3" fill="#7c3aed"/>
+    <text x="1140" y="230" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">SQL-grounded deterministic fallback</text>
+    <circle cx="1128" cy="250" r="3" fill="#7c3aed"/>
+    <text x="1140" y="254" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Optional Gemini / OpenAI key support</text>
+    <circle cx="1128" cy="274" r="3" fill="#7c3aed"/>
+    <text x="1140" y="278" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Outputs genai/output/weekly_ops_memo_W52.md</text>
+    <circle cx="1104" cy="212" r="4.5" fill="#7c3aed"/>
+  </g>
+
+  <!-- Card R2: Human Approval Gate -->
+  <g id="card-hitl-gate">
+    <rect x="1104" y="310" width="456" height="156" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M 1104 322 A 12 12 0 0 1 1116 310 L 1548 310 A 12 12 0 0 1 1560 322 L 1560 356 L 1104 356 Z" fill="#f0fdf4"/>
+    <line x1="1104" y1="356" x2="1560" y2="356" stroke="#bbf7d0" stroke-width="1"/>
+    <rect x="1124" y="320" width="26" height="26" rx="6" fill="#15803d"/>
+    <path d="M 1131 333 L 1135.5 337.5 L 1143 329" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1162" y="338" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#14532d">Human Approval Gate</text>
+
+    <circle cx="1128" cy="378" r="3" fill="#15803d"/>
+    <text x="1140" y="382" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">genai/output/hitl_action_queue.json</text>
+    <circle cx="1128" cy="402" r="3" fill="#15803d"/>
+    <text x="1140" y="406" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">genai/sop_playbook.md escalation rules</text>
+    <circle cx="1128" cy="426" r="3" fill="#15803d"/>
+    <text x="1140" y="430" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Manager sign-off via --approve CLI</text>
+    <circle cx="1128" cy="450" r="3" fill="#15803d"/>
+    <text x="1140" y="454" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">W52 risks: PA-101, PC-103, PC-108</text>
+    <circle cx="1104" cy="388" r="4.5" fill="#15803d"/>
+  </g>
+
+  <!-- Card R3: Live WBR Dashboard -->
+  <g id="card-wbr-dashboard">
+    <rect x="1104" y="486" width="456" height="156" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M 1104 498 A 12 12 0 0 1 1116 486 L 1548 486 A 12 12 0 0 1 1560 498 L 1560 532 L 1104 532 Z" fill="#eef3f7"/>
+    <line x1="1104" y1="532" x2="1560" y2="532" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="1124" y="496" width="26" height="26" rx="6" fill="#0f3d5e"/>
+    <rect x="1130" y="503" width="6" height="5" rx="1" fill="#ffffff"/>
+    <rect x="1138" y="503" width="6" height="9" rx="1" fill="#ffffff"/>
+    <rect x="1130" y="510" width="6" height="6" rx="1" fill="#93c5fd"/>
+    <rect x="1138" y="514" width="6" height="2" rx="1" fill="#93c5fd"/>
+    <text x="1162" y="514" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f3d5e">Live WBR Dashboard</text>
+
+    <circle cx="1128" cy="554" r="3" fill="#0f3d5e"/>
+    <text x="1140" y="558" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Root index.html (GitHub Pages, zero backend)</text>
+    <circle cx="1128" cy="578" r="3" fill="#0f3d5e"/>
+    <text x="1140" y="582" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Embedded bi/dashboard_compact.json</text>
+    <circle cx="1128" cy="602" r="3" fill="#0f3d5e"/>
+    <text x="1140" y="606" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Region/Period filters &amp; Distributor Scorecard</text>
+    <circle cx="1128" cy="626" r="3" fill="#0f3d5e"/>
+    <text x="1140" y="630" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Funnel, Aging, Returns &amp; Triage tabs</text>
+    <circle cx="1104" cy="564" r="4.5" fill="#0f3d5e"/>
+  </g>
+
+  <!-- Card R4: Checks & Transparency -->
+  <g id="card-checks">
+    <rect x="1104" y="662" width="456" height="156" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M 1104 674 A 12 12 0 0 1 1116 662 L 1548 662 A 12 12 0 0 1 1560 674 L 1560 708 L 1104 708 Z" fill="#eef2ff"/>
+    <line x1="1104" y1="708" x2="1560" y2="708" stroke="#c7d2fe" stroke-width="1"/>
+    <rect x="1124" y="672" width="26" height="26" rx="6" fill="#4f46e5"/>
+    <path d="M 1137 678 L 1143 680.5 L 1143 685 C 1143 688.5 1140.5 691.2 1137 692.5 C 1133.5 691.2 1131 688.5 1131 685 L 1131 680.5 Z" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+    <text x="1162" y="690" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#312e81">Checks &amp; Transparency</text>
+
+    <circle cx="1128" cy="730" r="3" fill="#4f46e5"/>
+    <text x="1140" y="734" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">tests/verify_pipeline.py (parity &amp; FK checks)</text>
+    <circle cx="1128" cy="754" r="3" fill="#4f46e5"/>
+    <text x="1140" y="758" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Inline JS checked via node --check</text>
+    <circle cx="1128" cy="778" r="3" fill="#4f46e5"/>
+    <text x="1140" y="782" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">Starter archived in archive/colab_starter/</text>
+    <circle cx="1128" cy="802" r="3" fill="#4f46e5"/>
+    <text x="1140" y="806" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#334155">AI-assisted build, human-reviewed logic</text>
+    <circle cx="1104" cy="740" r="4.5" fill="#4f46e5"/>
+  </g>
+
+  <!-- Bottom Flow Bar -->
+  <g id="bottom-flow">
+    <rect x="40" y="844" width="1520" height="50" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <!-- Stage 1 -->
+    <rect x="86" y="855" width="214" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+    <circle cx="104" cy="869" r="4" fill="#2563eb"/>
+    <text x="198" y="874" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a">Synthetic Data</text>
+
+    <path d="M 318 869 L 352 869 M 346 863 L 352 869 L 346 875" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Stage 2 -->
+    <rect x="370" y="855" width="224" height="28" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+    <circle cx="388" cy="869" r="4" fill="#0d9488"/>
+    <text x="488" y="874" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#134e4a">SQL Star Schema</text>
+
+    <path d="M 612 869 L 646 869 M 640 863 L 646 869 L 640 875" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Stage 3 -->
+    <rect x="664" y="855" width="244" height="28" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+    <circle cx="682" cy="869" r="4" fill="#b91c1c"/>
+    <text x="792" y="874" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#7f1d1d">KPI &amp; Risk Signals</text>
+
+    <path d="M 926 869 L 960 869 M 954 863 L 960 869 L 954 875" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Stage 4 -->
+    <rect x="978" y="855" width="268" height="28" rx="14" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+    <circle cx="996" cy="869" r="4" fill="#15803d"/>
+    <text x="1118" y="874" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">Human-Reviewed Actions</text>
+
+    <path d="M 1264 869 L 1298 869 M 1292 863 L 1298 869 L 1292 875" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Stage 5 -->
+    <rect x="1316" y="855" width="212" height="28" rx="14" fill="#eef3f7" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="1334" cy="869" r="4" fill="#0f3d5e"/>
+    <text x="1428" y="874" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0f3d5e">Live WBR Dashboard</text>
+  </g>
+</svg>

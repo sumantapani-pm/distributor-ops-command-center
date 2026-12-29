@@ -10,6 +10,8 @@ Counting raw stockout events in multi-tier retail distribution hides where reven
 
 **Tech Stack:** Python · SQLite · PostgreSQL · BigQuery · SQL KPI Views · Standalone HTML/JS · GitHub Pages
 
+![RupeeRisk Ops Architecture Overview](docs/architecture_overview.svg)
+
 ---
 
 ## FY26 Verified Headline Metrics (171,026-Row Synthetic Warehouse)
