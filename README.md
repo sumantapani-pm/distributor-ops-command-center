@@ -4,6 +4,8 @@ Context-Aware Distributor Triage & Revenue-at-Risk Engine
 
 **[Live WBR Dashboard](https://sumantapani-pm.github.io/distributor-ops-command-center/)** | **[Case Study & PRD](docs/PRD_CASE_STUDY.md)** | **[W52 Ops Brief](genai/output/weekly_ops_memo_W52.md)** | **[SQL KPI Views](sql/02_kpi_views.sql)**
 
+Origin / Phase 1 Discovery: [retail-pulse-ai](https://github.com/sumantapani-pm/retail-pulse-ai)
+
 *Disclosure: Built on Helio Retail Systems (100% synthetic data, zero proprietary data); Sumanta Pani owns problem framing, SQL validation, and operational recommendations, with AI-assisted coding used during build.*
 
 Counting raw stockout events in multi-tier retail distribution hides where revenue and field promoter ROI are actually lost, so RupeeRisk Ops converts weekly inventory, purchase order, sell-through, promoter funnel, and return logs into a SQL-backed Weekly Business Review (WBR) dashboard and human-reviewed triage queue. Across a 171,026-row synthetic retail star schema, it tracks INR 223.85 Cr in net sell-through revenue, a 9.20% overall stockout rate, and a 14.02 pp drop in promoter conversion when categories hit 3+ OOS SKUs.
