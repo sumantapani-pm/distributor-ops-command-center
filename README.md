@@ -20,9 +20,11 @@ Total estimated revenue at risk across all 6 SKUs: **INR 876.06 Lakhs (INR 8.76 
 **Decision takeaway:** **Earbuds Lite** recorded the highest missed unit count (2,978 units), yet **Phone Pro 256GB** drove nearly 4.7x more estimated lost revenue (INR 281.28 Lakhs) on only 1,172 missed units. Prioritizing replenishment by **lost revenue impact** rather than raw stockout frequency protects far more top-line value.
 
 ## Charts
-[chart_stockout_by_distributor.png]
 
-[chart_lost_revenue_by_sku.png]
+<img src="https://raw.githubusercontent.com/sumantapani-pm/distributor-ops-command-center/main/chart_stockout_by_distributor.png" alt="Distributor Stockout Rate" width="100%">
+
+<img src="https://raw.githubusercontent.com/sumantapani-pm/distributor-ops-command-center/main/chart_lost_revenue_by_sku.png" alt="Estimated Lost Revenue by SKU" width="100%">
+
 
 
 ## Repository Contents
