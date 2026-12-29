@@ -16,6 +16,12 @@ Counting raw stockout events in multi-tier retail distribution hides where reven
 
 ---
 
+## Context & My Role
+
+I have spent 11+ years working in Indian retail, telecom, and distributor operations, running territories, distributor networks, and store teams. My strength sits on the business and operations side: framing the right problem, defining practical metrics, checking business logic, and designing weekly review workflows that teams actually use. I led those areas across this project family, with AI-assisted coding used to build the scripts and web pages. All numbers come from synthetic data (`Helio Retail Systems`), with zero employer or customer records used.
+
+---
+
 ## FY26 Verified Headline Metrics (171,026-Row Synthetic Warehouse)
 
 All figures below are computed directly from the 52-week SQLite star schema (`data/ops_command_center.db`, rebuilt deterministically via `python3 data/generate_dataset.py` with seed `20261229`).
