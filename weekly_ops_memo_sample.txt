@@ -1,0 +1,17 @@
+WEEKLY DISTRIBUTOR OPS RISK MEMO (DRAFT FOR HUMAN REVIEW)
+----------------------------------------------------------
+Estimated total revenue at risk across period: INR 876.06 Lakhs
+
+Top 3 High-Risk Distributors (by Stockout Rate):
+- D03 Siliguri North Dist (Siliguri): Stockout 55.6%, Fill Rate 81.4%, Conversion 33.1%
+- D07 Malda Regional Hub (Malda): Stockout 54.4%, Fill Rate 80.2%, Conversion 32.6%
+- D08 Burdwan Express (Burdwan): Stockout 28.0%, Fill Rate 92.3%, Conversion 37.5%
+
+Priority SKUs Driving Lost Revenue:
+- Phone Pro 256GB (Smartphone): 1172 missed units, est. INR 281.28 Lakhs at risk
+- Phone A1 128GB (Smartphone): 1889 missed units, est. INR 273.90 Lakhs at risk
+
+Recommended Human-Verified Actions:
+1. Audit replenishment lead times and safety stock buffers at D03 and D07.
+2. Rebalance slow-moving stock from low-stockout hubs toward top lost-revenue SKUs.
+3. Confirm pending PO dispatch dates with distributors before issuing alerts.
