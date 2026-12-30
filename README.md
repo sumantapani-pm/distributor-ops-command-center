@@ -37,6 +37,18 @@ All figures below are computed directly from the 52-week SQLite star schema (`da
 | **90+d Aging Inventory (W52)** | **INR 12.12 L** | 450 units across 24 SKU-distributor pairs (`D02` and `D13`) |
 | **Transit Damage Cluster** | **140 units** | `SH-104 GlideBot Vac S3` network-wide transit damage, led by `D05 Kaveri Trade Hub` (`72` units damaged + `44` packaging issues) |
 
+<p><strong>Executive Overview (FY26 Stockouts, Fill Rate, Revenue &amp; Top Risk Pairs)</strong><br />
+<img src="https://raw.githubusercontent.com/sumantapani-pm/distributor-ops-command-center/main/docs/screenshots/wbr-executive-overview.jpg" alt="RupeeRisk Ops Executive Overview" width="100%" /></p>
+
+<p><strong>Distributor SLA Scorecard (15 Distributors Ranked by Risk &amp; OTIF)</strong><br />
+<img src="https://raw.githubusercontent.com/sumantapani-pm/distributor-ops-command-center/main/docs/screenshots/wbr-distributor-scorecard.jpg" alt="RupeeRisk Ops Distributor Scorecard" width="100%" /></p>
+
+<p><strong>Promoter Funnel, Aging Inventory &amp; Returns Diagnostics</strong><br />
+<img src="https://raw.githubusercontent.com/sumantapani-pm/distributor-ops-command-center/main/docs/screenshots/wbr-funnel-aging-returns.jpg" alt="RupeeRisk Ops Funnel, Aging and Returns" width="100%" /></p>
+
+<p><strong>Week 52 Human-in-the-Loop Triage Queue &amp; Draft Sign-Off</strong><br />
+<img src="https://raw.githubusercontent.com/sumantapani-pm/distributor-ops-command-center/main/docs/screenshots/wbr-weekly-triage-hitl.jpg" alt="RupeeRisk Ops Weekly Triage HITL Console" width="100%" /></p>
+
 ### Key Weekly Business Review Takeaways
 
 1. **Availability drives promoter conversion:** Across 19,552 store-category weeks, demo-to-sale conversion drops from **43.97%** (`0 OOS`) to **39.85%** (`1-2 OOS`) and **29.95%** (`3+ OOS`) — a **14.02 pp** decline.
