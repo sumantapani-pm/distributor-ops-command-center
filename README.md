@@ -4,7 +4,7 @@ Context-Aware Distributor Triage & Revenue-at-Risk Engine
 
 **[Live WBR Dashboard](https://sumantapani-pm.github.io/distributor-ops-command-center/)** | **[Case Study & PRD](docs/PRD_CASE_STUDY.md)** | **[W52 Ops Brief](genai/output/weekly_ops_memo_W52.md)** | **[SQL KPI Views](sql/02_kpi_views.sql)**
 
-Origin / Phase 1 Discovery: [retail-pulse-ai](https://github.com/sumantapani-pm/retail-pulse-ai)
+Origin / Phase 1 Discovery: [retail-pulse-ai](https://github.com/sumantapani-pm/retail-pulse-ai) · Portfolio Hub: [sumantapani-pm.github.io](https://sumantapani-pm.github.io/)
 
 *Disclosure: Built on Helio Retail Systems (100% synthetic data, zero proprietary data); Sumanta Pani owns problem framing, SQL validation, and operational recommendations, with AI-assisted coding used during build.*
 
@@ -111,7 +111,7 @@ distributor-ops-command-center/
 │       ├── weekly_ops_memo_W52.md    # Generated Week 52 WBR memo
 │       └── hitl_action_queue.json    # Structured 5-item HITL review queue
 ├── docs/
-│   └── PRD_CASE_STUDY.md             # 1-page PRD / Case Study (GitHub & Notion ready)
+│   └── PRD_CASE_STUDY.md             # 1-page PRD / Case Study (GitHub ready)
 ├── tests/
 │   └── verify_pipeline.py            # Automated data, SQL, anomaly & HITL verification
 └── archive/
