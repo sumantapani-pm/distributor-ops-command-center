@@ -77,6 +77,8 @@ Enterprise WBR Dashboard                  Weekly Ops Memo & HITL Queue
  Studio DAX & calculated fields guide)     deterministic SQL-grounded engine)
 ```
 
+- **Field Operations Origin (Promoter Management Program):** [Visual PMP Operating Playbook (Live)](https://sumantapani-pm.github.io/distributor-ops-command-center/pmp-playbook.html) | [Markdown Playbook](docs/PROMOTER_PROGRAM_PLAYBOOK.md) - connects the `Aug 2020 - Sep 2022` offline retail program (30+ stores, `+15%` conversions, `-30%` attrition) to `fact_promoter_funnel`.
+
 ---
 
 ## Repository Structure

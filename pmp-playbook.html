@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promoter Management Program (PMP) Operating Playbook | RupeeRisk Ops</title>
+  <style>
+    :root {
+      --canvas: #f4f5f7;
+      --surface: #ffffff;
+      --surface-muted: #f9fafb;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --navy: #0f3d5e;
+      --navy-hover: #0b2e47;
+      --navy-tint: #eef3f7;
+      --red: #b91c1c;
+      --red-tint: #fef2f2;
+      --red-border: #fecaca;
+      --green: #15803d;
+      --green-tint: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-tint: #fffbeb;
+      --amber-border: #fde68a;
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+    @media (min-width: 640px) { .container { padding: 24px 24px 40px; } }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 1024px) {
+      .header { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    @media (min-width: 640px) { .brand-title { font-size: 22px; } }
+    .brand-meta {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--navy-tint);
+      color: var(--navy);
+      border: 1px solid #d5e0e9;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+    .tag-green {
+      background: var(--green-tint);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { background: var(--surface-muted); border-color: #9ca3af; color: var(--text); }
+    .btn-primary { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background: var(--navy-hover); border-color: var(--navy-hover); color: #ffffff; }
+
+    /* Layout & Cards */
+    .section { margin-top: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 12px; }
+    .stack-md { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .card-pad { padding: 16px 20px; }
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 640px) {
+      .card-header { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .card-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+    .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    /* Scope Metadata Strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    @media (min-width: 768px) {
+      .meta-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .meta-cell {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-cell:last-child { border-bottom: none; }
+    @media (min-width: 768px) {
+      .meta-cell { border-bottom: none; border-right: 1px solid var(--border); }
+      .meta-cell:last-child { border-right: none; }
+    }
+    .meta-k {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+    .meta-v {
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4-Column KPI Grid */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 640px) { .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .kpi-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+    .kpi-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--green); }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-value.positive { color: var(--green); }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* 2-Column Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 1024px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* SVG Diagram Wrapper */
+    .diagram-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px;
+    }
+    .diagram-svg {
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      display: block;
+    }
+
+    /* Cadence Timeline Rows */
+    .cadence-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .cadence-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      align-items: start;
+    }
+    .cadence-row:last-child { border-bottom: none; }
+    .cadence-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--navy-tint);
+      color: var(--navy);
+      border: 1px solid #d5e0e9;
+    }
+    .cadence-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .cadence-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Incentive Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) { .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .compare-box {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compare-box.active-model {
+      background: var(--surface);
+      border-color: var(--navy);
+      border-top: 3px solid var(--navy);
+    }
+    .compare-box.legacy-model {
+      border-top: 3px solid var(--border-strong);
+    }
+    .compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .compare-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .compare-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .callout {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-left: 3px solid var(--navy);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    thead { background: var(--surface-muted); border-bottom: 1px solid var(--border); }
+    th {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-secondary); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-muted); }
+    .fw-600 { font-weight: 600; color: var(--text); }
+    .text-navy { color: var(--navy); font-weight: 600; }
+    .text-green { color: var(--green); font-weight: 600; }
+    .text-red { color: var(--red); font-weight: 600; }
+
+    /* Bridge Metric Alignment Rows */
+    .bridge-rows {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bridge-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .bridge-row { grid-template-columns: 5fr 1fr 6fr; }
+    }
+    .bridge-row:last-child { border-bottom: none; }
+    .bridge-arrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: left;
+    }
+    @media (min-width: 768px) {
+      .bridge-arrow { text-align: center; }
+    }
+    .bridge-label { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .bridge-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Disclosure Footer Box */
+    .nda-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .nda-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    @media (min-width: 768px) {
+      .footer { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. Top Utility Bar -->
+    <header class="header">
+      <div>
+        <div class="flex-wrap" style="margin-bottom:4px;">
+          <h1 class="brand-title">Promoter Management Program (PMP) Operating Playbook</h1>
+          <span class="tag tabular">60-Day Pilot &middot; Aug 2020 - Sep 2022</span>
+        </div>
+        <p class="brand-meta">
+          Offline Retail Execution Architecture | Xiaomi Technology India Pvt. Ltd. (Aug 2020 - Sep 2022) | Kolkata Territory
+        </p>
+      </div>
+
+      <div class="controls">
+        <a class="btn" href="./index.html">Back to RupeeRisk Ops</a>
+        <a class="btn btn-primary" href="https://github.com/sumantapani-pm/distributor-ops-command-center" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </header>
+
+    <main class="section">
+
+      <!-- 2. Executive Summary & Verified 60-Day Impact Grid -->
+      <div class="meta-strip">
+        <div class="meta-cell">
+          <div class="meta-k">Territory</div>
+          <div class="meta-v">Kolkata</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-k">Scope</div>
+          <div class="meta-v">30+ High-Volume Retail Stores, 8 Distributors, 60+ Field Workforce</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-k">Pilot Window</div>
+          <div class="meta-v">60 Days</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-k">Scale</div>
+          <div class="meta-v">Adopted Across Adjacent Zones</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Store Conversions</span>
+            <span class="kpi-dot" aria-hidden="true"></span>
+          </div>
+          <div class="kpi-value positive tabular">+15%</div>
+          <div class="kpi-sub">Daily footfall-to-conversion governance across 30+ high-volume counters</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">SKU-Wise Upselling</span>
+            <span class="kpi-dot" aria-hidden="true"></span>
+          </div>
+          <div class="kpi-value positive tabular">+20%</div>
+          <div class="kpi-sub">Structured pitch and attach benchmarks lifting ASP mix</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">CRM Engagement</span>
+            <span class="kpi-dot" aria-hidden="true"></span>
+          </div>
+          <div class="kpi-value positive tabular">+18%</div>
+          <div class="kpi-sub">Store-level CRM / FFM logging discipline audited weekly</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Promoter Attrition</span>
+            <span class="kpi-dot" aria-hidden="true"></span>
+          </div>
+          <div class="kpi-value positive tabular">-30%</div>
+          <div class="kpi-sub">Quality-linked tiered incentive model replacing volume-only payouts</div>
+        </div>
+      </div>
+
+      <!-- 3. Real-World 4-Phase Execution Schematic -->
+      <div class="card card-pad stack-sm">
+        <div>
+          <h2 class="card-title">Real-World 4-Phase Execution Schematic</h2>
+          <p class="card-sub">Closed-loop 60-day rollout architecture linking field audits, Excel-CRM scorecards, digital enablement, and tiered payout governance</p>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg class="diagram-svg" viewBox="0 0 1160 196" role="img" aria-label="4-Phase Offline Retail Execution Schematic">
+            <defs>
+              <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f3d5e" />
+              </marker>
+            </defs>
+
+            <!-- Phase 1 -->
+            <rect x="10" y="16" width="256" height="164" rx="4" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5" />
+            <rect x="10" y="16" width="256" height="34" rx="4" fill="#eef3f7" stroke="#0f3d5e" stroke-width="1.5" />
+            <text x="24" y="37" fill="#0f3d5e" font-size="11.5" font-weight="700" font-family="Inter, system-ui, sans-serif">PHASE 1 (WEEKS 1-2)</text>
+            <text x="24" y="72" fill="#111827" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">Store-Level Diagnostic Audit</text>
+            <text x="24" y="96" fill="#374151" font-size="11.5" font-family="Inter, system-ui, sans-serif">
+              <tspan x="24" dy="0">30+ high-volume retail stores:</tspan>
+              <tspan x="24" dy="17">promoter behavior, engagement</tspan>
+              <tspan x="24" dy="17">quality, CRM / FFM compliance,</tspan>
+              <tspan x="24" dy="17">and demo pitch consistency.</tspan>
+            </text>
+
+            <!-- Connector 1 -> 2 -->
+            <line x1="266" y1="98" x2="300" y2="98" stroke="#0f3d5e" stroke-width="1.5" marker-end="url(#arrow-navy)" />
+
+            <!-- Phase 2 -->
+            <rect x="304" y="16" width="256" height="164" rx="4" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5" />
+            <rect x="304" y="16" width="256" height="34" rx="4" fill="#eef3f7" stroke="#0f3d5e" stroke-width="1.5" />
+            <text x="318" y="37" fill="#0f3d5e" font-size="11.5" font-weight="700" font-family="Inter, system-ui, sans-serif">PHASE 2 (WEEKS 2-4)</text>
+            <text x="318" y="72" fill="#111827" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">Weekly Excel-CRM KPI Spine</text>
+            <text x="318" y="96" fill="#374151" font-size="11.5" font-family="Inter, system-ui, sans-serif">
+              <tspan x="318" dy="0">Store CRM / FFM exports synced</tspan>
+              <tspan x="318" dy="17">into weekly Excel scorecards</tspan>
+              <tspan x="318" dy="17">tracking FCR, SKU-wise upsell,</tspan>
+              <tspan x="318" dy="17">and point-of-sale NPS.</tspan>
+            </text>
+
+            <!-- Connector 2 -> 3 -->
+            <line x1="560" y1="98" x2="594" y2="98" stroke="#0f3d5e" stroke-width="1.5" marker-end="url(#arrow-navy)" />
+
+            <!-- Phase 3 -->
+            <rect x="598" y="16" width="256" height="164" rx="4" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5" />
+            <rect x="598" y="16" width="256" height="34" rx="4" fill="#eef3f7" stroke="#0f3d5e" stroke-width="1.5" />
+            <text x="612" y="37" fill="#0f3d5e" font-size="11.5" font-weight="700" font-family="Inter, system-ui, sans-serif">PHASE 3 (WEEKS 4-6)</text>
+            <text x="612" y="72" fill="#111827" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">Enablement &amp; Tiered Incentives</text>
+            <text x="612" y="96" fill="#374151" font-size="11.5" font-family="Inter, system-ui, sans-serif">
+              <tspan x="612" dy="0">Digital training and assessment</tspan>
+              <tspan x="612" dy="17">module paired with a quality-</tspan>
+              <tspan x="612" dy="17">weighted tiered incentive</tspan>
+              <tspan x="612" dy="17">payout structure.</tspan>
+            </text>
+
+            <!-- Connector 3 -> 4 -->
+            <line x1="854" y1="98" x2="888" y2="98" stroke="#0f3d5e" stroke-width="1.5" marker-end="url(#arrow-navy)" />
+
+            <!-- Phase 4 -->
+            <rect x="892" y="16" width="258" height="164" rx="4" fill="#ffffff" stroke="#0f3d5e" stroke-width="1.5" />
+            <rect x="892" y="16" width="258" height="34" rx="4" fill="#0f3d5e" stroke="#0f3d5e" stroke-width="1.5" />
+            <text x="906" y="37" fill="#ffffff" font-size="11.5" font-weight="700" font-family="Inter, system-ui, sans-serif">PHASE 4 (WEEKS 6-8+)</text>
+            <text x="906" y="72" fill="#111827" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">Governance &amp; Cross-Zone Scale</text>
+            <text x="906" y="96" fill="#374151" font-size="11.5" font-family="Inter, system-ui, sans-serif">
+              <tspan x="906" dy="0">Weekly review cadence, targeted</tspan>
+              <tspan x="906" dy="17">bottom-quartile coaching, and</tspan>
+              <tspan x="906" dy="17">structured replication across</tspan>
+              <tspan x="906" dy="17">adjacent retail zones.</tspan>
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4. Operating Rhythm & Incentive Realignment -->
+      <div class="grid-2">
+        <div class="card card-pad stack-sm">
+          <div>
+            <h2 class="card-title">Field Governance Cadence</h2>
+            <p class="card-sub">Operating rhythm across 30+ retail counters, 8 distributors, and 60+ promoters</p>
+          </div>
+
+          <div class="cadence-list">
+            <div class="cadence-row">
+              <span class="cadence-badge">Daily</span>
+              <div>
+                <div class="cadence-title">Floor Funnel &amp; CRM Capture</div>
+                <div class="cadence-desc">
+                  Store-level footfall tracking, assisted demo pitches, and mandatory CRM / FFM sell-out logging verified before counter close.
+                </div>
+              </div>
+            </div>
+
+            <div class="cadence-row">
+              <span class="cadence-badge">Weekly</span>
+              <div>
+                <div class="cadence-title">Excel KPI Scorecard &amp; Coaching</div>
+                <div class="cadence-desc">
+                  Store-promoter Excel KPI scorecard reconciliation, conversion and SKU upsell variance review, and targeted bottom-quartile floor coaching.
+                </div>
+              </div>
+            </div>
+
+            <div class="cadence-row">
+              <span class="cadence-badge">Monthly</span>
+              <div>
+                <div class="cadence-title">Incentive Audit &amp; Regional Sync</div>
+                <div class="cadence-desc">
+                  Quality-tiered incentive audit against compliance gates, promoter motivation and attrition check-in, and regional best-practice sync.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad stack-sm">
+          <div>
+            <h2 class="card-title">Incentive Model Shift</h2>
+            <p class="card-sub">Realigning floor payout rules from pure unit volume to balanced conversion, upsell, and hygiene gates</p>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box legacy-model">
+              <div class="compare-head">
+                <span class="compare-title">Legacy Volume-Only Model</span>
+                <span class="tag tag-neutral">Baseline</span>
+              </div>
+              <ul class="compare-list">
+                <li>Payouts driven strictly by raw unit sell-out slabs</li>
+                <li>No minimum footfall-to-conversion or CRM hygiene gate</li>
+                <li>Promoters push low-effort SKUs rather than ASP mix</li>
+                <li>Inconsistent pitch discipline and elevated churn</li>
+              </ul>
+            </div>
+
+            <div class="compare-box active-model">
+              <div class="compare-head">
+                <span class="compare-title">PMP Quality-Weighted Tier Model</span>
+                <span class="tag tag-green tabular">-30% Attrition</span>
+              </div>
+              <ul class="compare-list">
+                <li>Conversion gate (FCR threshold against store traffic)</li>
+                <li>SKU-wise upsell and accessory attach mix multiplier</li>
+                <li>Mandatory daily CRM / FFM logging hygiene gate</li>
+                <li>Point-of-sale NPS threshold protecting customer trust</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout tabular">
+            <strong>Operational Result:</strong> Aligning payout tiers to <strong>Conversion Gate + SKU Upsell Mix + CRM Hygiene + NPS Threshold</strong> stabilized floor earnings for high-discipline promoters, lifting store conversions <strong>+15%</strong> and reducing promoter attrition by <strong>30%</strong> within 60 days.
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 8-Layer Commercial & BizTech Parameter Matrix -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">8-Layer Commercial &amp; BizTech Parameter Matrix</h2>
+            <p class="card-sub">Structured parameter architecture connecting store-floor diagnostics, CRM hygiene, enablement, and zone-level scale</p>
+          </div>
+          <span class="tag tag-neutral tabular">8 Layers &middot; Verified 60-Day Pilot</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Commercial Parameters</th>
+                <th>Operational Metric / Cadence</th>
+                <th>Business Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-600 tabular">01 &middot; Retail Execution &amp; Store Audit</td>
+                <td>Field audit score, demo readiness, pitch compliance</td>
+                <td class="tabular">30+ stores audited (Weeks 1-2 baseline + spot checks)</td>
+                <td>Standardized demo readiness and floor pitch consistency</td>
+              </tr>
+              <tr>
+                <td class="fw-600 tabular">02 &middot; Traffic &amp; Funnel Economics</td>
+                <td>Daily footfall, assisted interaction rate, Footfall-to-Conversion Ratio (FCR)</td>
+                <td class="tabular">Daily store capture; weekly FCR variance review</td>
+                <td class="text-green tabular">+15% store conversions across territory pilot</td>
+              </tr>
+              <tr>
+                <td class="fw-600 tabular">03 &middot; Merchandising &amp; Basket Expansion</td>
+                <td>SKU-wise upsell rate, attach rate, Average Selling Price (ASP) mix</td>
+                <td class="tabular">Weekly SKU-level mix audit against tier targets</td>
+                <td class="text-green tabular">+20% SKU-wise upselling and stronger ASP mix</td>
+              </tr>
+              <tr>
+                <td class="fw-600 tabular">04 &middot; Customer Experience &amp; Brand Equity</td>
+                <td>Point-of-sale Net Promoter Score (NPS), brand messaging consistency</td>
+                <td class="tabular">Weekly POS feedback sampling and floor mystery checks</td>
+                <td>Protected brand trust and uniform product positioning</td>
+              </tr>
+              <tr>
+                <td class="fw-600 tabular">05 &middot; Field Force &amp; CRM Hygiene</td>
+                <td>Daily CRM / FFM logging compliance, sell-out capture accuracy</td>
+                <td class="tabular">Daily store-close sync reconciled every Monday</td>
+                <td class="text-green tabular">+18% CRM engagement and clean sell-through telemetry</td>
+              </tr>
+              <tr>
+                <td class="fw-600 tabular">06 &middot; Capability &amp; Enablement</td>
+                <td>Digital training completion rate, product knowledge assessment score, pitch certification</td>
+                <td class="tabular">Bi-weekly digital module + supervisor floor role-play</td>
+                <td>Faster onboarding across 60+ field workforce</td>
+              </tr>
+              <tr>
+                <td class="fw-600 tabular">07 &middot; Incentive &amp; Retention Engineering</td>
+                <td>Quality-weighted tiered incentive payout, promoter motivation index, promoter attrition rate</td>
+                <td class="tabular">Monthly payout audit tied to 4 quality qualification gates</td>
+                <td class="text-green tabular">-30% promoter attrition and higher floor stability</td>
+              </tr>
+              <tr>
+                <td class="fw-600 tabular">08 &middot; Program Governance &amp; Scale</td>
+                <td>Weekly Excel-CRM KPI dashboard cadence, 60-day pilot gate, adjacent-zone replication</td>
+                <td class="tabular">Weekly territory WBR across 8 distributors and 30+ stores</td>
+                <td>60-day pilot approved and adopted across adjacent zones</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. Field-to-Warehouse Architecture Bridge -->
+      <div class="card card-pad stack-sm">
+        <div>
+          <h2 class="card-title">Field-to-Warehouse Architecture Bridge</h2>
+          <p class="card-sub">How real offline retail governance (Aug 2020 - Sep 2022) directly informed the synthetic RupeeRisk Ops warehouse (171,026 rows, 9-table star schema)</p>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg class="diagram-svg" viewBox="0 0 1160 156" role="img" aria-label="Field-to-Warehouse Architecture Bridge">
+            <defs>
+              <marker id="arrow-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f3d5e" />
+              </marker>
+            </defs>
+
+            <rect x="10" y="16" width="256" height="124" rx="4" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5" />
+            <text x="24" y="42" fill="#0f3d5e" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif">OFFLINE ORIGIN (AUG 2020 - SEP 2022)</text>
+            <text x="24" y="64" fill="#111827" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">Store Floor &amp; CRM / FFM</text>
+            <text x="24" y="88" fill="#374151" font-size="11.5" font-family="Inter, system-ui, sans-serif">
+              <tspan x="24" dy="0">Footfall, assisted pitches, conversions,</tspan>
+              <tspan x="24" dy="17">SKU upsells, and shelf stockouts</tspan>
+              <tspan x="24" dy="17">across 30+ Kolkata counters.</tspan>
+            </text>
+
+            <line x1="266" y1="78" x2="300" y2="78" stroke="#0f3d5e" stroke-width="1.5" marker-end="url(#arrow-bridge)" />
+
+            <rect x="304" y="16" width="256" height="124" rx="4" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5" />
+            <text x="318" y="42" fill="#0f3d5e" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif">OPERATING LOGIC</text>
+            <text x="318" y="64" fill="#111827" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">Weekly Excel-CRM KPI Spine</text>
+            <text x="318" y="88" fill="#374151" font-size="11.5" font-family="Inter, system-ui, sans-serif">
+              <tspan x="318" dy="0">FCR, SKU mix, CRM hygiene, and</tspan>
+              <tspan x="318" dy="17">distributor replenishment delays</tspan>
+              <tspan x="318" dy="17">reviewed in weekly cadence.</tspan>
+            </text>
+
+            <line x1="560" y1="78" x2="594" y2="78" stroke="#0f3d5e" stroke-width="1.5" marker-end="url(#arrow-bridge)" />
+
+            <rect x="598" y="16" width="256" height="124" rx="4" fill="#eef3f7" stroke="#0f3d5e" stroke-width="1.5" />
+            <text x="612" y="42" fill="#0f3d5e" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif">SYNTHETIC WAREHOUSE (FY26)</text>
+            <text x="612" y="64" fill="#111827" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">9-Table Star Schema</text>
+            <text x="612" y="88" fill="#374151" font-size="11.5" font-family="Inter, system-ui, sans-serif">
+              <tspan x="612" dy="0">171,026 synthetic rows including</tspan>
+              <tspan x="612" dy="17">fact_promoter_funnel (19,552 rows)</tspan>
+              <tspan x="612" dy="17">and 6 analytical SQL KPI views.</tspan>
+            </text>
+
+            <line x1="854" y1="78" x2="888" y2="78" stroke="#0f3d5e" stroke-width="1.5" marker-end="url(#arrow-bridge)" />
+
+            <rect x="892" y="16" width="258" height="124" rx="4" fill="#ffffff" stroke="#0f3d5e" stroke-width="1.5" />
+            <text x="906" y="42" fill="#0f3d5e" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif">DECISION LAYER</text>
+            <text x="906" y="64" fill="#111827" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">RupeeRisk Ops WBR &amp; HITL</text>
+            <text x="906" y="88" fill="#374151" font-size="11.5" font-family="Inter, system-ui, sans-serif">
+              <tspan x="906" dy="0">Quantifies -14.02 pp OOS conversion</tspan>
+              <tspan x="906" dy="17">drop and prioritizes distributor PO</tspan>
+              <tspan x="906" dy="17">actions for human sign-off.</tspan>
+            </text>
+          </svg>
+        </div>
+
+        <div class="bridge-rows">
+          <div class="bridge-row">
+            <div>
+              <div class="bridge-label">Offline Store Funnel (Footfall -&gt; Pitch -&gt; Conversion -&gt; Upsell)</div>
+              <div class="bridge-sub">Daily store floor interaction stages captured in CRM / FFM</div>
+            </div>
+            <div class="bridge-arrow">Maps to -&gt;</div>
+            <div>
+              <div class="bridge-label mono text-navy tabular">fact_promoter_funnel (19,552 synthetic rows)</div>
+              <div class="bridge-sub tabular">Tracks footfall, engaged shoppers, demos, and conversions across 120 stores and 52 weeks</div>
+            </div>
+          </div>
+
+          <div class="bridge-row">
+            <div>
+              <div class="bridge-label">Field Stockout Friction (Shelf gaps degrading promoter floor ROI)</div>
+              <div class="bridge-sub">Promoters lose conversion momentum when priority hero SKUs go out of stock</div>
+            </div>
+            <div class="bridge-arrow">Maps to -&gt;</div>
+            <div>
+              <div class="bridge-label text-red tabular">-14.02 pp conversion drop when 3+ SKUs are out of stock</div>
+              <div class="bridge-sub tabular">Synthetic SQL view shows demo-to-sale falling from 43.97% (0 OOS) to 29.95% (3+ OOS)</div>
+            </div>
+          </div>
+
+          <div class="bridge-row">
+            <div>
+              <div class="bridge-label">Distributor Supply Governance (Territory fill-rate &amp; OTIF cadence)</div>
+              <div class="bridge-sub">8-distributor weekly stock and replenishment coordination from territory ops</div>
+            </div>
+            <div class="bridge-arrow">Maps to -&gt;</div>
+            <div>
+              <div class="bridge-label text-navy tabular">94.86% PO fill rate, 75.56% OTIF, INR 223.85 Cr net sell-through</div>
+              <div class="bridge-sub tabular">13,772 purchase orders and 381,118 units modeled across 15 synthetic distributors</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Integrity & NDA Note -->
+      <div class="nda-box">
+        <div class="nda-title">Data Integrity &amp; NDA Note</div>
+        <div>
+          The Promoter Management Program operating framework, 8-layer parameter architecture, governance cadence, and verified 60-day pilot outcomes (+15% store conversions, +20% SKU-wise upselling, +18% CRM engagement, -30% promoter attrition) reflect Sumanta Pani's Aug 2020 - Sep 2022 retail operations tenure in Kolkata Territory. All warehouse tables (171,026 rows, 9-table star schema, fact_promoter_funnel), distributor names, and financial figures (INR 223.85 Cr net sell-through, 94.86% PO fill rate, 75.56% OTIF, -14.02 pp OOS conversion drop) in this repository use 100% synthetic data (Helio Retail Systems) with zero proprietary employer, store, distributor, or customer records.
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <span>
+        <strong>RupeeRisk Ops</strong> &middot; Promoter Management Program Operating Playbook &middot; Authored by Sumanta Pani
+      </span>
+      <span class="tabular" style="white-space:nowrap;">
+        <a href="./index.html" style="color:var(--navy); text-decoration:underline;">Live WBR Dashboard</a>
+        &middot;
+        <a href="https://github.com/sumantapani-pm/distributor-ops-command-center/blob/main/docs/PROMOTER_PROGRAM_PLAYBOOK.md" target="_blank" rel="noopener noreferrer" style="color:var(--navy); text-decoration:underline;">Markdown Playbook</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
